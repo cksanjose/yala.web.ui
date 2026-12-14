@@ -1,0 +1,31 @@
+<div class="flex min-h-full flex-col">
+  <p-toolbar styleClass="rounded-none border-x-0 border-t-0 px-6">
+    <ng-template #start>
+      <a routerLink="/" class="flex items-center gap-2 text-xl font-semibold text-primary no-underline">
+        <i class="pi pi-book text-2xl"></i>
+        Yala
+      </a>
+      <nav class="ml-8 flex gap-4">
+        <a
+          routerLink="/books"
+          routerLinkActive="text-primary font-medium"
+          class="text-surface-600 no-underline hover:text-primary dark:text-surface-300"
+        >Books</a>
+      </nav>
+    </ng-template>
+    <ng-template #end>
+      <p-button
+        [icon]="dark() ? 'pi pi-sun' : 'pi pi-moon'"
+        [rounded]="true"
+        [text]="true"
+        severity="secondary"
+        ariaLabel="Toggle dark mode"
+        (onClick)="toggleDark()"
+      />
+    </ng-template>
+  </p-toolbar>
+
+  <main class="mx-auto w-full max-w-6xl flex-1 p-6">
+    <router-outlet />
+  </main>
+</div>
