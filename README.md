@@ -13,6 +13,14 @@ npm run build      # output in dist/yala-web-ui
 npm test
 ```
 
+## Using the app
+
+- Enter a book title or author in the search text box.
+- Click the Search button.
+- Click the book title to edit the book.
+- Update the Genre, Price and Stock.
+- Click the Save button.
+
 ## App settings
 
 Runtime settings live in [`public/appsettings.json`](public/appsettings.json):
