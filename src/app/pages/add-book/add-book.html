@@ -34,11 +34,11 @@
           </div>
           <div class="flex flex-col gap-1">
             <label for="price" class="text-sm font-medium">Price</label>
-            <p-inputnumber inputId="price" name="price" mode="currency" currency="USD" [min]="0" [(ngModel)]="price" required />
+            <p-inputnumber inputId="price" name="price" mode="currency" currency="USD" [min]="0" [(ngModel)]="price" required></p-inputnumber>
           </div>
           <div class="flex flex-col gap-1">
             <label for="stock" class="text-sm font-medium">Stock</label>
-            <p-inputnumber inputId="stock" name="stock" [min]="0" [showButtons]="true" [(ngModel)]="stock" required />
+            <p-inputnumber inputId="stock" name="stock" [min]="0" [showButtons]="true" [(ngModel)]="stock" required></p-inputnumber>
           </div>
 
           @if (error()) {
