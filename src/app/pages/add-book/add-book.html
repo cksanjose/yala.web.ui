@@ -1,0 +1,59 @@
+<div class="flex flex-col gap-6">
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <h1 class="m-0 text-3xl font-bold tracking-tight">Add book</h1>
+    <p-button label="Back to books" icon="pi pi-arrow-left" severity="secondary" [text]="true" routerLink="/books" />
+  </div>
+
+  <p-card class="shadow-sm">
+    @if (book; as b) {
+      <dl class="m-0 grid grid-cols-[max-content_1fr] gap-x-6 gap-y-2">
+        <dt class="text-muted-color">Title</dt>
+        <dd class="m-0 font-medium">{{ b.title }}</dd>
+        <dt class="text-muted-color">Author</dt>
+        <dd class="m-0">{{ b.authorName }}</dd>
+        <dt class="text-muted-color">Year</dt>
+        <dd class="m-0">{{ b.publicationYear }}</dd>
+      </dl>
+
+      @if (saved()) {
+        <p class="mb-0 mt-6 font-medium text-green-600">Saved “{{ b.title }}” to the library.</p>
+      } @else {
+        <form #form="ngForm" class="mt-6 grid max-w-md gap-4" (ngSubmit)="save()">
+          <div class="flex flex-col gap-1">
+            <label for="genre" class="text-sm font-medium">Genre</label>
+            <p-select
+              inputId="genre"
+              name="genre"
+              [options]="genres"
+              optionLabel="name"
+              optionValue="id"
+              placeholder="Choose a genre"
+              [(ngModel)]="genreId"
+              required
+            />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="price" class="text-sm font-medium">Price</label>
+            <p-inputnumber inputId="price" name="price" mode="currency" currency="USD" [min]="0" [(ngModel)]="price" required />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="stock" class="text-sm font-medium">Stock</label>
+            <p-inputnumber inputId="stock" name="stock" [min]="0" [showButtons]="true" [(ngModel)]="stock" required />
+          </div>
+
+          @if (error()) {
+            <p class="m-0 text-sm text-red-500">{{ error() }}</p>
+          }
+
+          <div>
+            <p-button type="submit" label="Save" icon="pi pi-check" [loading]="saving()" [disabled]="form.invalid ?? true" />
+          </div>
+        </form>
+      }
+    } @else {
+      <p class="m-0 text-muted-color">
+        No book selected. Search for a book and click its title to add it.
+      </p>
+    }
+  </p-card>
+</div>
