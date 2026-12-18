@@ -4,57 +4,61 @@
       <h1 class="m-0 text-3xl font-bold tracking-tight">Books</h1>
       <p class="mt-1 text-sm text-muted-color">
         API: <code class="rounded bg-surface-100 px-1.5 py-0.5 dark:bg-surface-800">{{ settings.apiBaseUrl }}</code>
-        · sample data until yala.api is wired up
+
       </p>
     </div>
-    <p-button label="Add book" icon="pi pi-plus" />
   </div>
 
-  <p-card styleClass="shadow-sm">
+  <form class="flex gap-2" (ngSubmit)="search()">
+    <input
+      pInputText
+      type="text"
+      name="searchTerm"
+      class="flex-1"
+      placeholder="Search title or author"
+      aria-label="Search books"
+      [ngModel]="searchTerm()"
+      (ngModelChange)="searchTerm.set($event)"
+    />
+    <p-button type="submit" label="Search" icon="pi pi-search" [loading]="loading()" />
+  </form>
+
+  @if (error()) {
+    <p class="m-0 text-sm text-red-500">{{ error() }}</p>
+  }
+
+  <p-card class="shadow-sm">
     <p-table
-      #dt
       [value]="books()"
-      [globalFilterFields]="['title', 'author']"
       [paginator]="true"
       [rows]="10"
-      dataKey="title"
+      [loading]="loading()"
+      dataKey="id"
       stripedRows
     >
-      <ng-template #caption>
-        <div class="flex justify-end">
-          <p-iconfield>
-            <p-inputicon styleClass="pi pi-search" />
-            <input
-              pInputText
-              type="text"
-              placeholder="Search title or author"
-              [ngModel]="search()"
-              (ngModelChange)="search.set($event); dt.filterGlobal($event, 'contains')"
-            />
-          </p-iconfield>
-        </div>
-      </ng-template>
       <ng-template #header>
         <tr>
           <th pSortableColumn="title">Title <p-sortIcon field="title" /></th>
-          <th pSortableColumn="author">Author <p-sortIcon field="author" /></th>
-          <th pSortableColumn="year">Year <p-sortIcon field="year" /></th>
-          <th>Status</th>
+          <th pSortableColumn="authorName">Author <p-sortIcon field="authorName" /></th>
+          <th pSortableColumn="publicationYear">Year <p-sortIcon field="publicationYear" /></th>
+          <th pSortableColumn="stock">Price <p-sortIcon field="price" /></th>
+          <th pSortableColumn="price">Stock <p-sortIcon field="stock" /></th>
         </tr>
       </ng-template>
       <ng-template #body let-book>
         <tr>
-          <td class="font-medium">{{ book.title }}</td>
-          <td>{{ book.author }}</td>
-          <td>{{ book.year }}</td>
-          <td>
-            <p-tag [value]="book.status" [severity]="book.status === 'Available' ? 'success' : 'warn'" />
+          <td class="font-medium">
+            <a [routerLink]="['/books/add', book.coverId]" [state]="{ book }" class="text-primary no-underline hover:underline">{{ book.title }}</a>
           </td>
+          <td>{{ book.authorName }}</td>
+          <td>{{ book.publicationYear }}</td>
+          <td>{{ book.price }}</td>
+          <td>{{ book.stock }}</td>
         </tr>
       </ng-template>
-      <ng-template #emptymessage>
+      <ng-template>
         <tr>
-          <td colspan="4" class="py-8 text-center text-muted-color">No books found.</td>
+          <td colspan="3" class="py-8 text-center text-muted-color">No books found.</td>
         </tr>
       </ng-template>
     </p-table>
